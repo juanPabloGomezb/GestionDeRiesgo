@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Integrado de Gestión - FEMSA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .logo-section h1 {
+            color: #003d7a;
+            font-size: 3em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.3em;
+            margin-bottom: 20px;
+        }
+
+        /* Tabs */
+        .tabs-container {
+            background: white;
+            border-radius: 15px 15px 0 0;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            margin-bottom: 0;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 3px solid #003d7a;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1em;
+            color: #666;
+            transition: all 0.3s ease;
+            border-right: 1px solid #ddd;
+        }
+
+        .tab:last-child {
+            border-right: none;
+        }
+
+        .tab:hover {
+            background: #e9ecef;
+        }
+
+        .tab.active {
+            background: #003d7a;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            background: transparent;
+            padding: 0;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .iso-badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .badge {
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 0.95em;
+        }
+
+        .badge-calidad {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .badge-ambiental {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .badge-seguridad {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            color: white;
+        }
+
+        .badge-colombia {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #003d7a;
+        }
+
+        /* Procedimientos */
+        .procedimiento {
+            background: white;
+            border-radius: 15px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .procedimiento:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .procedimiento-header {
+            border-left: 6px solid #003d7a;
+            padding-left: 20px;
+            margin-bottom: 25px;
+        }
+
+        .procedimiento-title {
+            color: #003d7a;
+            font-size: 2em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .normas-aplicables {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+
+        .norma-tag {
+            background: #f0f4f8;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            color: #003d7a;
+            font-weight: 600;
+            border: 2px solid #e1e8ed;
+        }
+
+        .descripcion {
+            color: #555;
+            line-height: 1.8;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #003d7a;
+        }
+
+        .indicadores-section {
+            margin-top: 30px;
+        }
+
+        .indicadores-title {
+            color: #003d7a;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+        }
+
+        .indicador {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-left: 5px solid #667eea;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            transition: transform 0.2s ease;
+        }
+
+        .indicador:hover {
+            transform: translateX(5px);
+        }
+
+        .indicador-nombre {
+            font-weight: bold;
+            color: #003d7a;
+            font-size: 1.2em;
+            margin-bottom: 12px;
+        }
+
+        .indicador-formula {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            color: #667eea;
+            margin: 12px 0;
+            font-size: 1em;
+            border: 2px solid #e1e8ed;
+        }
+
+        .indicador-meta {
+            color: #555;
+            font-size: 0.95em;
+            margin-top: 12px;
+            padding: 12px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 8px;
+        }
+
+        .meta-label {
+            font-weight: bold;
+            color: #003d7a;
+        }
+
+        /* Sección de indicadores por sistema */
+        .sistemas-section {
+            background: white;
+            border-radius: 15px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .sistemas-title {
+            color: #003d7a;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .sistema-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .sistema-card {
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .sistema-calidad {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .sistema-ambiental {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .sistema-seguridad {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            color: white;
+        }
+
+        .sistema-card h3 {
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sistema-indicador {
+            background: rgba(255,255,255,0.2);
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .sistema-indicador:last-child {
+            margin-bottom: 0;
+        }
+
+        .sistema-indicador-nombre {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .sistema-indicador-detalle {
+            font-size: 0.9em;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        /* Estilos para Resolución 0312 */
+        .resolucion-header {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .resolucion-title {
+            color: #003d7a;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .resolucion-info {
+            background: #fff9e6;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #ffd700;
+            margin: 20px 0;
+        }
+
+        .puntuacion-container {
+            background: white;
+            border-radius: 15px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .puntuacion-total {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .puntuacion-numero {
+            font-size: 5em;
+            font-weight: bold;
+            color: #28a745;
+            line-height: 1;
+        }
+
+        .puntuacion-label {
+            font-size: 1.5em;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        .puntuacion-estado {
+            display: inline-block;
+            padding: 10px 30px;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-top: 15px;
+        }
+
+        .estandar {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .estandar:hover {
+            transform: translateY(-3px);
+        }
+
+        .estandar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #003d7a;
+        }
+
+        .estandar-titulo {
+            color: #003d7a;
+            font-size: 1.6em;
+            font-weight: 700;
+        }
+
+        .estandar-puntaje {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+        }
+
+        .puntaje-obtenido {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .puntaje-maximo {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+
+        .criterios-list {
+            margin-top: 20px;
+        }
+
+        .criterio-item {
+            background: #f8f9fa;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .criterio-item.parcial {
+            border-left-color: #ffc107;
+        }
+
+        .criterio-check {
+            font-size: 1.5em;
+            min-width: 30px;
+        }
+
+        .criterio-texto {
+            flex: 1;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .evidencias-box {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #0066cc;
+        }
+
+        .evidencias-title {
+            font-weight: bold;
+            color: #0066cc;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .evidencia-item {
+            padding: 8px 0;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .evidencia-item::before {
+            content: "📄 ";
+            margin-right: 8px;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            padding: 25px;
+            font-size: 0.95em;
+        }
+
+        @media (max-width: 768px) {
+            .logo-section h1 {
+                font-size: 2em;
+            }
+            
+            .procedimiento-title {
+                font-size: 1.5em;
+            }
+
+            .sistema-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab {
+                border-right: none;
+                border-bottom: 1px solid #ddd;
+            }
+
+            .estandar-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .puntuacion-numero {
+                font-size: 3.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-section">
+                <h1>🏢 FEMSA</h1>
+            </div>
+            <p class="subtitle">Sistema Integrado de Gestión de Calidad, Medio Ambiente y Seguridad</p>
+            <div class="iso-badges">
+                <span class="badge badge-calidad">ISO 9001:2015</span>
+                <span class="badge badge-ambiental">ISO 14001:2015</span>
+                <span class="badge badge-seguridad">ISO 45001:2018</span>
+                <span class="badge badge-colombia">Resolución 0312/2019</span>
+            </div>
+        </header>
+
+        <!-- TABS -->
+        <div class="tabs-container">
+            <div class="tabs">
+                <div class="tab active" onclick="openTab(event, 'tab1')">
+                    📋 Procedimientos ISO
+                </div>
+                <div class="tab" onclick="openTab(event, 'tab2')">
+                    🛡️ SG-SST Resolución 0312
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 1: PROCEDIMIENTOS ISO -->
+        <div id="tab1" class="tab-content active">
+            <!-- PROCEDIMIENTO 1 -->
+            <div class="procedimiento">
+                <div class="procedimiento-header">
+                    <h2 class="procedimiento-title">1. Gestión de Riesgos y Oportunidades Integrada</h2>
+                    <div class="normas-aplicables">
+                        <span class="norma-tag">ISO 9001:2015 - 6.1.1–6.1.2</span>
+                        <span class="norma-tag">ISO 14001:2015 - 6.1.2</span>
+                        <span class="norma-tag">ISO 45001:2018 - 6.1.2</span>
+                    </div>
+                </div>
+
+                <div class="descripcion">
+                    <strong>Objetivo:</strong> Identificar, evaluar y gestionar los riesgos y oportunidades relacionados con la calidad de productos y servicios, los aspectos e impactos ambientales, y los peligros y riesgos de seguridad y salud en el trabajo en todas las operaciones de FEMSA.
+                    <br><br>
+                    <strong>Alcance:</strong> Aplica a todas las unidades de negocio de FEMSA (Coca-Cola FEMSA, FEMSA Comercio, FEMSA Negocios Estratégicos), incluyendo centros de distribución, plantas de producción, tiendas OXXO y oficinas corporativas.
+                    <br><br>
+                    <strong>Aplicación en FEMSA:</strong> Evaluación trimestral de riesgos operacionales, identificación de aspectos ambientales significativos en procesos de embotellado y logística, y análisis de peligros en operaciones de almacenamiento y distribución.
+                </div>
+
+                <div class="indicadores-section">
+                    <h3 class="indicadores-title">📊 Indicadores del Procedimiento</h3>
+                    
+                    <div class="indicador">
+                        <div class="indicador-nombre">🎯 Porcentaje de Riesgos Mitigados</div>
+                        <div class="indicador-formula">
+                            % Mitigación = (Riesgos con controles implementados / Total riesgos identificados) × 100
+                        </div>
+                        <div class="indicador-meta">
+                            <span class="meta-label">Meta:</span> ≥ 90% | 
+                            <span class="meta-label">Frecuencia:</span> Trimestral | 
+                            <span class="meta-label">Responsable:</span> Gerente de Gestión Integral | 
+                            <span class="meta-label">Aplica:</span> Todas las normas ISO
+                        </div>
+                    </div>
+
+                    <div class="indicador">
+                        <div class="indicador-nombre">💡 Índice de Aprovechamiento de Oportunidades</div>
+                        <div class="indicador-formula">
+                            IAO = (Oportunidades implementadas con resultados positivos / Total oportunidades identificadas) × 100
+                        </div>
+                        <div class="indicador-meta">
+                            <span class="meta-label">Meta:</span> ≥ 70% | 
+                            <span class="meta-label">Frecuencia:</span> Semestral | 
+                            <span class="meta-label">Responsable:</span> Director de Mejora Continua | 
+                            <span class="meta-label">Aplica:</span> Todas las normas ISO
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROCEDIMIENTO 2 -->
+            <div class="procedimiento">
+                <div class="procedimiento-header">
+                    <h2 class="procedimiento-title">2. Competencia, Formación y Toma de Conciencia</h2>
+                    <div class="normas-aplicables">
+                        <span class="norma-tag">ISO 9001:2015 - 7.2</span>
+                        <span class="norma-tag">ISO 14001:2015 - 7.2</span>
+                        <span class="norma-tag">ISO 45001:2018 - 7.2</span>
+                    </div>
+                </div>
+
+                <div class="descripcion">
+                    <strong>Objetivo:</strong> Asegurar que todo el personal de FEMSA sea competente para desempeñar sus funciones, tenga conciencia sobre la importancia de la calidad, el medio ambiente y la seguridad, y reciba la formación necesaria para cumplir con los requisitos del sistema integrado de gestión.
+                    <br><br>
+                    <strong>Alcance:</strong> Personal de todas las áreas incluyendo producción, distribución, ventas, mantenimiento, recursos humanos y administración en las diferentes unidades de negocio de FEMSA.
+                    <br><br>
+                    <strong>Aplicación en FEMSA:</strong> Programas de capacitación en calidad para operadores de líneas de embotellado, entrenamiento en manejo de sustancias químicas y residuos, certificación en seguridad para montacarguistas y personal de almacén, inducción en cultura de sustentabilidad para nuevos colaboradores.
+                </div>
+
+                <div class="indicadores-section">
+                    <h3 class="indicadores-title">📊 Indicadores del Procedimiento</h3>
+                    
+                    <div class="indicador">
+                        <div class="indicador-nombre">📚 Cobertura de Capacitación</div>
+                        <div class="indicador-formula">
+                            % Cobertura = (Colaboradores capacitados según plan / Total colaboradores programados) × 100
+                        </div>
+                        <div class="indicador-meta">
+                            <span class="meta-label">Meta:</span> ≥ 95% | 
+                            <span class="meta-label">Frecuencia:</span> Mensual | 
+                            <span class="meta-label">Responsable:</span> Gerente de Capital Humano | 
+                            <span class="meta-label">Aplica:</span> Todas las normas ISO
+                        </div>
+                    </div>
+
+                    <div class="indicador">
+                        <div class="indicador-nombre">✅ Efectividad de la Capacitación</div>
+                        <div class="indicador-formula">
+                            % Efectividad = (Colaboradores con evaluación ≥ 80 / Total colaboradores evaluados) × 100
+                        </div>
+                        <div class="indicador-meta">
+                            <span class="meta-label">Meta:</span> ≥ 85% | 
+                            <span class="meta-label">Frecuencia:</span> Por capacitación | 
+                            <span class="meta-label">Responsable:</span> Coord. de Formación | 
+                            <span class="meta-label">Aplica:</span> Todas las normas ISO
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROCEDIMIENTO 3 -->
+            <div class="procedimiento">
+                <div class="procedimiento-header">
+                    <h2 class="procedimiento-title">3. Auditoría Interna del Sistema Integrado</h2>
+                    <div class="normas-aplicables">
+                        <span class="norma-tag">ISO 9001:2015 - 9.2</span>
+                        <span class="norma-tag">ISO 14001:2015 - 9.2</span>
+                        <span class="norma-tag">ISO 45001:2018 - 9.2</span>
+                    </div>
+                </div>
+
+                <div class="descripcion">
+                    <strong>Objetivo:</strong> Verificar que el Sistema Integrado de Gestión de FEMSA cumple con los requisitos de las normas ISO 9001, ISO 14001 e ISO 45001, se implementa eficazmente y se mantiene de forma efectiva, proporcionando información para la mejora continua.
+                    <br><br>
+                    <strong>Alcance:</strong> Todas las áreas, procesos y ubicaciones incluidas en el alcance de certificación del Sistema Integrado de Gestión de FEMSA, con énfasis en procesos críticos de producción, distribución y atención al cliente.
+                    <br><br>
+                    <strong>Aplicación en FEMSA:</strong> Auditorías programadas en plantas de embotellado para verificar controles de calidad y BPM, inspecciones a centros de distribución para evaluar gestión de residuos y emisiones de flotilla, revisión de tiendas OXXO para verificar condiciones de seguridad y almacenamiento de productos.
+                </div>
+
+                <div class="indicadores-section">
+                    <h3 class="indicadores-title">📊 Indicadores del Procedimiento</h3>
+                    
+                    <div class="indicador">
+                        <div class="indicador-nombre">🔍 Cumplimiento del Programa de Auditorías</div>
+                        <div class="indicador-formula">
+                            % Cumplimiento = (Auditorías realizadas / Auditorías programadas) × 100
+                        </div>
+                        <div class="indicador-meta">
+                            <span class="meta-label">Meta:</span> = 100% | 
+                            <span class="meta-label">Frecuencia:</span> Trimestral | 
+                            <span class="meta-label">Responsable:</span> Líder de Auditoría Interna | 
+                            <span class="meta-label">Aplica:</span> Todas las normas ISO
+                        </div>
+                    </div>
+
+                    <div class="indicador">
+                        <div class="indicador-nombre">✔️ Cierre de Hallazgos de Auditoría</div>
+                        <div class="indicador-formula">
+                            % Cierre = (Hallazgos cerrados en tiempo / Total hallazgos identificados) × 100
+                        </div>
+                        <div class="indicador-meta">
+                            <span class="meta-label">Meta:</span> ≥ 90% | 
+                            <span class="meta-label">Frecuencia:</span> Mensual | 
+                            <span class="meta-label">Responsable:</span> Coordinadores de Área | 
+                            <span class="meta-label">Aplica:</span> Todas las normas ISO
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INDICADORES POR SISTEMA ISO -->
+            <div class="sistemas-section">
+                <h2 class="sistemas-title">📈 Indicadores Específicos por Sistema de Gestión</h2>
+                
+                <div class="sistema-grid">
+                    <!-- ISO 9001 - CALIDAD -->
+                    <div class="sistema-card sistema-calidad">
+                        <h3>🏆 ISO 9001:2015 - Gestión de Calidad</h3>
+                        
+                        <div class="sistema-indicador">
+                            <div class="sistema-indicador-nombre">1. Índice de Satisfacción del Cliente (ISC)</div>
+                            <div class="sistema-indicador-detalle">
+                                <strong>Fórmula:</strong> ISC = (Σ Calificaciones / N° encuestas) × 100
+                                <br><strong>Meta:</strong> ≥ 92%
+                                <br><strong>Aplicación:</strong> Medición trimestral a través de encuestas a clientes mayoristas, distribuidores y consumidores finales sobre calidad de producto, servicio y entregas.
+                            </div>
+                        </div>
+
+                        <div class="sistema-indicador">
+                            <div class="sistema-indicador-nombre">2. Tasa de Producto No Conforme</div>
+                            <div class="sistema-indicador-detalle">
+                                <strong>Fórmula:</strong> % PNC = (Unidades rechazadas / Unidades producidas) × 100
+                                <br><strong>Meta:</strong> ≤ 0.5%
+                                <br><strong>Aplicación:</strong> Control semanal en líneas de producción para identificar productos fuera de especificación (sabor, carbonatación, llenado) y generar acciones correctivas inmediatas.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ISO 14001 - AMBIENTAL -->
+                    <div class="sistema-card sistema-ambiental">
+                        <h3>🌿 ISO 14001:2015 - Gestión Ambiental</h3>
+                        
+                        <div class="sistema-indicador">
+                            <div class="sistema-indicador-nombre">1. Porcentaje de Reciclaje de Residuos</div>
+                            <div class="sistema-indicador-detalle">
+                                <strong>Fórmula:</strong> % Reciclaje = (Toneladas recicladas / Total residuos generados) × 100
+                                <br><strong>Meta:</strong> ≥ 85%
+                                <br><strong>Aplicación:</strong> Seguimiento mensual de reciclaje de PET, cartón, vidrio y aluminio en plantas y centros de distribución, con programa de economía circular para botellas retornables.
+                            </div>
+                        </div>
+
+                        <div class="sistema-indicador">
+                            <div class="sistema-indicador-nombre">2. Huella de Carbono por Litro Producido</div>
+                            <div class="sistema-indicador-detalle">
+                                <strong>Fórmula:</strong> HC = (Ton CO₂ eq. totales / Millones de litros producidos)
+                                <br><strong>Meta:</strong> ≤ 25 kg CO₂/L (reducción 3% anual)
+                                <br><strong>Aplicación:</strong> Medición trimestral de emisiones de alcance 1, 2 y 3 incluyendo producción, flotilla de distribución y cadena de suministro, con proyectos de energías renovables.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ISO 45001 - SEGURIDAD -->
+                    <div class="sistema-card sistema-seguridad">
+                        <h3>🛡️ ISO 45001:2018 - Seguridad y Salud</h3>
+                        
+                        <div class="sistema-indicador">
+                            <div class="sistema-indicador-nombre">1. Índice de Frecuencia de Accidentabilidad (IFA)</div>
+                            <div class="sistema-indicador-detalle">
+                                <strong>Fórmula:</strong> IFA = (N° accidentes con incapacidad × 1,000,000) / Horas hombre trabajadas
+                                <br><strong>Meta:</strong> ≤ 1.5
+                                <br><strong>Aplicación:</strong> Reporte mensual de accidentes laborales en plantas, almacenes y flotilla, con análisis de causas raíz y programas preventivos (ergonomía, manejo de montacargas, trabajo en alturas).
+                            </div>
+                        </div>
+
+                        <div class="sistema-indicador">
+                            <div class="sistema-indicador-nombre">2. Porcentaje de Cumplimiento de Observaciones de Seguridad</div>
+                            <div class="sistema-indicador-detalle">
+                                <strong>Fórmula:</strong> % Cumplimiento = (Observaciones cerradas / Observaciones identificadas) × 100
+                                <br><strong>Meta:</strong> ≥ 95%
+                                <br><strong>Aplicación:</strong> Seguimiento semanal de observaciones de seguridad preventivas (inspecciones STOP, recorridos gerenciales) con participación de trabajadores y brigadas de seguridad.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: RESOLUCIÓN 0312 -->
+        <div id="tab2" class="tab-content">
+            <div class="resolucion-header">
+                <h2 class="resolucion-title">Cumplimiento Resolución 0312 de 2019</h2>
+                <p style="font-size: 1.2em; color: #666;">Estándares Mínimos del Sistema de Gestión de Seguridad y Salud en el Trabajo</p>
+                
+                <div class="resolucion-info">
+                    <strong>📍 Empresa:</strong> FEMSA Colombia S.A.S. | 
+                    <strong>👥 Trabajadores:</strong> 3,500+ | 
+                    <strong>⚠️ Nivel de Riesgo:</strong> III (Medio) | 
+                    <strong>📅 Última evaluación:</strong> Octubre 2024
+                </div>
+            </div>
+
+            <div class="puntuacion-container">
+                <div class="puntuacion-total">
+                    <div class="puntuacion-numero">92.5</div>
+                    <div class="puntuacion-label">Puntos de 100</div>
+                    <div class="puntuacion-estado">✓ CUMPLIMIENTO SATISFACTORIO</div>
+                    <p style="margin-top: 15px; color: #666; font-size: 1.1em;">
+                        Sistema implementado y en mejora continua
+                    </p>
+                </div>
+            </div>
+
+            <!-- ESTÁNDAR 1: RECURSOS -->
+            <div class="estandar">
+                <div class="estandar-header">
+                    <div class="estandar-titulo">1️⃣ Recursos (10%)</div>
+                    <div class="estandar-puntaje">
+                        <span class="puntaje-obtenido">10.0</span>
+                        <span class="puntaje-maximo">de 10 puntos</span>
+                    </div>
+                </div>
+
+                <div class="criterios-list">
+                    <div class="criterio-item">
+                        <span class="criterio-check">✅</span>
+                        <div class="criterio-texto">
+                            <strong>1.1.1 Responsable SG-SST:</strong> FEMSA ha designado al Ing. Carlos Méndez como Responsable del SG-SST con licencia vigente en SST (Licencia No. 4523), cumpliendo mínimo 2 horas diarias dedicadas al sistema.
+                        </div>
+                    </div>
+
+                    <div class="criterio-item">
+                        <span class="criterio-check">✅</span>
+                        <div class="criterio-texto">
+                            <strong>1.1.2 Responsabilidades Alta Dirección:</strong> Acta de compromiso firmada por el Gerente General y asignación de recursos anuales (presupuesto 2024: $850 millones COP) para implementación del SG-SST.
+                        </div>
+                    </div>
+
+                    <div class="criterio-item">
+                        <span class="criterio-check">✅</span>
+                        <div class="criterio-texto">
+                            <strong>1.1.3 Recursos financieros:</strong> Presupuesto anual aprobado para capacitación, EPP, exámenes médicos, mejoras locativas y asesoría técnica especializada.
+                        </div>
+                    </div>
+
+                    <div class="criterio-item">
+                        <span class="criterio-check">✅</span>
+                        <div class="criterio-texto">
+                            <strong>1.1.4 Personal competente:</strong> Equipo SST conformado por 8 profesionales (2 especialistas SST, 3 enfermeras ocupacionales, 3 técnicos seguridad industrial).
+                        </div>
+                    </div>
+                </div>
+
+                <div class="evidencias-box">
+                    <div class="evidencias-title">Evidencias Disponibles</div>
+                    <div class="evidencia-item">Acta de designación del Responsable SG-SST</div>
+                    <div class="evidencia-item">Licencia en SST vigente del responsable</div>
+                    <div class="evidencia-item">Presupuesto anual SG-SST aprobado</div>
+                    <div class="evidencia-item">Organigrama con equipo SST</div>
+                </div>
+            </div>
+
+            <!-- ESTÁNDAR 2: GESTIÓN INTEGRAL -->
+            <div class="estandar">
+                <div class="estandar-header">
+                    <div class="estandar-titulo">2️⃣ Gestión Integral del SG-SST (15%)</div>
+                    <div class="estandar-puntaje">
+                        <span class="puntaje-obtenido">14.5</span>
+                        <span class="puntaje-maximo">de 15 puntos</span>
+                    </div>
+                </div>
+
+                <div class="criterios-list">
+                    <div class="criterio-item">
+                        <span class="criterio-check">✅</span>
+                        <div class="criterio-texto">
+                            <strong>1.2.1 Política SST:</strong> Política firmada, comunicada y actualizada anualmente. Publicada en todas las instalaciones y plataformas digitales internas.
+                        </div>
+                    </div>
+
+                    <div class="criterio-item">
+                        <span class="criterio-check">✅</span>
+                        <div class="criterio-texto">
+                            <strong>1.2.2 Objetivos SG-SST:</strong> 8 objetivos SMART establecidos: reducir IFA a ≤1.5, capacitar 100% trabajadores, implementar 12 inspecciones mensuales, entre otros.
+                        </div>
+                    </div>
+
+                    <div class="criterio-item">
+                        <span class="criterio-check">✅</span>
+                        <div class="criterio-texto">
+                            <strong>1.2.3 Plan de trabajo anual:</strong> Plan 2024 aprobado con cronograma, responsables, recursos y seguimiento trimestral. Incluye 45 actividades programadas.
+                        </div>
+                    </div>
+
+                    <div class="criterio-item parcial">
+                        <span class="criterio-check">⚠️</span>
+                        <div class="criterio-texto">
+                            <strong>1.2.4 Archivo documental:</strong> Sistema de gestión documental implementado en SharePoint. En proceso de digitalización completa de registros históricos (80% digitalizado).
+                        </div>
+                    </div>
+
+                    <div class="criterio-item">
+                        <span class="criterio-check">✅</span>
+                        <div class="criterio-texto">
+                            <strong>1.2.5 Rendición de cuentas:</strong> Reuniones trimestrales con Alta Dirección. Última presentación: Septiembre 2024 con resultados de indicadores y planes de acción.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="evidencias-box">
+                    <div class="evidencias-title">Evidencias Disponibles</div>
+                    <div class="evidencia-item">Política de SST firmada (Rev. 05 - 2024)</div>
+                    <div class="evidencia-item">Matriz de objetivos e indicadores SST</div>
+                    <div class="evidencia-item">Plan de trabajo anual SG-SST 2024</div>
+                    <div class="evidencia-item">Actas de rendición de cuentas trimestrales</div>
+                    <div class="evidencia-item">Acceso al repositorio documental digital</div>
+                </div>
+            </div>
+
+            <!-- ESTÁNDAR 3: GESTIÓN DE LA SALUD -->
+            <div class="estandar">
+                <div class="estandar-header">
+                    <div class="estandar-titulo">3️⃣ Gestión de la Salud (20%)</div>
+                    <div class="estandar-puntaje">
+                        <span class="puntaje-obtenido">18.5</span>
+                        <span class="puntaje-maximo">de 20 puntos</span>
+                    </div>
+                </div>
+
+                <div class="criterios-list">
+                    <div class="criterio-item">
+                        <span class="criterio-check">✅</span>
+                        <div class="criterio-texto">
+                            <strong>2.1 Evaluaciones médicas:</strong> 100% de trabajadores con exámenes de ingreso, periódicos y egreso. Contrato con IPS Salud Total Ocupacional.
+                        </div>
+                    </div>
+
+                    <div class="criterio-item">
+                        <span class="criterio-check">✅</span>
+                        <div class="criterio-texto">
+                            <strong>2.2 Restricciones médicas:</strong> Sistema de seguimiento activo. 45 trabajadores con restricciones laborales actualmente con reubicación efectiva.
+                        </div>
+                    </div>
+
+                    <div class="criterio-item">
+                        <span class="criterio-check">✅</span>
+                        <div class="criterio-texto">
+                            <strong>2.3 Estilos de vida saludable:</strong> Programa integral: pausas activas diarias, gimnasio corporativo, asesoría nutricional, jornadas de salud mental, campaña antitabaco.
+                        </div>
+                    </div>
+
+                    <div class="criterio-item">
+                        <span class="criterio-check">✅</span>
+                        <div class="criterio-texto">
+                            <strong>2.4 Agua potable y servicios:</strong> Estaciones de hidratación en todas las áreas, baños y vestidores en óptimas condiciones, servicio de cafetería con menú balanceado.
+                        </div>
+                    </div>
+
+                    <div class="criterio-item parcial">
+                        <span class="criterio-check">⚠️</span>
+                        <div class="criterio-texto">
+                            <strong>2.5 Eliminación residuos:</strong> Programa de gestión de residuos implementado. Pendiente mejorar segregación en áreas de producción (plan de acción en curso).
+                        </div>
+                    </div>
+
+                    <div class="criterio-item">
+                        <span class="criterio-check">✅</span>
+                        <div class="criterio-texto">
+                            <strong>2.6 Reporte AT/EL:</strong> Procedimiento establecido y divulgado. 18 ATEL reportados en 2024, todos investigados y con acciones correctivas.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="evidencias-box">
+                    <div class="evidencias-title">Evidencias Disponibles</div>
+                    <div class="evidencia-item">Profesiogramas por cargo</div>
+                    <div class="evidencia-item">Base de datos de exámenes médicos ocupacionales</div>
+                    <div class="evidencia-item">Programa de vigilancia epidemiológica (PVE)</div>
+                    <div class="evidencia-item">Programa estilos de vida saludable 2024</div>
+                    <div class="evidencia-item">Reportes ATEL a ARL y Ministerio</div>
+                </div>
+            </div>
+
+            <!-- ESTÁNDAR 4: GESTIÓN DE PELIGROS -->
+            <div class="estandar">
+                <div class="estandar-header">
+                    <div class="estandar-titulo">4️⃣ Gestión de Peligros y Riesgos (30%)</div>
+                    <div class="estandar-puntaje">
+                        <span class="puntaje-obtenido">28.0</span>
+                        <span class="puntaje-maximo">de 30 puntos</span>
+                    </div>
+                </div>
+
+                <div class="criterios-list">
+                    <div class="criterio-item">
+                        <span class="criterio-check">✅</span>
+                        <div class="criterio-texto">
+                            <strong>3.1 Identificación de peligros:</strong> Matriz GTC 45 actualizada con 287 peligros identificados en todas las áreas operativas y administrativas.
+                        </div>
+                    </div>
+
+                    <div class="criterio-item">
+                        <span class="criterio-check">✅</span>
+                        <div class="criterio-texto">
+                            <strong>3.2 Medidas de prevención:</strong> Controles implementados: eliminación (15%), sustitución (12%), controles de ingeniería (35%), administrativos (25%), EPP (13%).
+                        </div>
+                    </div>
+
+                    <div class="criterio-item">
+                        <span class="criterio-check">✅</span>
+                        <div class="criterio-texto">
+                            <strong>3.3 Mantenimiento preventivo:</strong> Plan anual de mantenimiento al 95% de ejecución. Incluye equipos críticos: montacargas, líneas de producción, sistemas eléctricos.
+                        </div>
+                    </div>
+
+                    <div class="criterio-item">
+                        <span class="criterio-check">✅</span>
+                        <div class="criterio-texto">
+                            <strong>3.4 Entrega EPP:</strong> 100% de trabajadores dotados según matriz de EPP. Control mediante sistema SAP. Registro digital de entregas y reposiciones.
+                        </div>
+                    </div>
+
+                    <div class="criterio-item">
+                        <span class="criterio-check">✅</span>
+                        <div class="criterio-texto">
+                            <strong>3.5 Capacitación SST:</strong> 3,500 trabajadores capacitados (cobertura 100%). Temas: inducción SST, manejo de cargas, prevención de caídas, emergencias.
+                        </div>
+                    </div>
+
+                    <div class="criterio-item parcial">
+                        <span class="criterio-check">⚠️</span>
+                        <div class="criterio-texto">
+                            <strong>3.6 Contratistas:</strong> Protocolo de evaluación implementado. Verificación de SG-SST de 87% de contratistas. Meta: llegar al 100% en Q1-2025.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="evidencias-box">
+                    <div class="evidencias-title">Evidencias Disponibles</div>
+                    <div class="evidencia-item">Matriz de identificación de peligros GTC 45</div>
+                    <div class="evidencia-item">Matriz de controles operacionales</div>
+                    <div class="evidencia-item">Plan de mantenimiento preventivo 2024</div>
+                    <div class="evidencia-item">Matriz de EPP por cargo</div>
+                    <div class="evidencia-item">Registros de capacitación SST</div>
+                    <div class="evidencia-item">Evaluación de SG-SST contratistas</div>
+                </div>
+            </div>
+
+            <!-- ESTÁNDAR 5: AMENAZAS -->
+            <div class="estandar">
+                <div class="estandar-header">
+                    <div class="estandar-titulo">5️⃣ Gestión de Amenazas (10%)</div>
+                    <div class="estandar-puntaje">
+                        <span class="puntaje-obtenido">9.5</span>
+                        <span class="puntaje-maximo">de 10 puntos</span>
+                    </div>
+                </div>
+
+                <div class="criterios-list">
+                    <div class="criterio-item">
+                        <span class="criterio-check">✅</span>
+                        <div class="criterio-texto">
+                            <strong>4.1 Plan de emergencias:</strong> Plan actualizado 2024 con análisis de vulnerabilidad. Amenazas identificadas: sismo, incendio, derrame químico, disturbios civiles.
+                        </div>
+                    </div>
+
+                    <div class="criterio-item">
+                        <span class="criterio-check">✅</span>
+                        <div class="criterio-texto">
+                            <strong>4.2 Brigada de emergencias:</strong> 85 brigadistas certificados (12 por turno). Entrenamiento trimestral con bomberos y defensa civil.
+                        </div>
+                    </div>
+
+                    <div class="criterio-item">
+                        <span class="criterio-check">✅</span>
+                        <div class="criterio-texto">
+                            <strong>4.3 Simulacros:</strong> 4 simulacros realizados en 2024 (sismo, incendio, derrame, evacuación). Informes con hallazgos y planes de mejora.
+                        </div>
+                    </div>
+
+                    <div class="criterio-item parcial">
+                        <span class="criterio-check">⚠️</span>
+                        <div class="criterio-texto">
+                            <strong>4.4 Recursos emergencia:</strong> Equipos disponibles: extintores (revisión al día), camillas, botiquines, señalización. Pendiente renovación de algunos extintores obsoletos.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="evidencias-box">
+                    <div class="evidencias-title">Evidencias Disponibles</div>
+                    <div class="evidencia-item">Plan de Prevención, Preparación y Respuesta ante Emergencias</div>
+                    <div class="evidencia-item">Análisis de vulnerabilidad por amenazas</div>
+                    <div class="evidencia-item">Conformación y capacitación de brigadas</div>
+                    <div class="evidencia-item">Informes de simulacros 2024</div>
+                    <div class="evidencia-item">Inventario de equipos de emergencia</div>
+                </div>
+            </div>
+
+            <!-- ESTÁNDAR 6: VERIFICACIÓN -->
+            <div class="estandar">
+                <div class="estandar-header">
+                    <div class="estandar-titulo">6️⃣ Verificación del SG-SST (5%)</div>
+                    <div class="estandar-puntaje">
+                        <span class="puntaje-obtenido">5.0</span>
+                        <span class="puntaje-maximo">de 5 puntos</span>
+                    </div>
+                </div>
+
+                <div class="criterios-list">
+                    <div class="criterio-item">
+                        <span class="criterio-check">✅</span>
+                        <div class="criterio-texto">
+                            <strong>6.1 Auditoría anual:</strong> Auditoría interna realizada en agosto 2024 por equipo auditor certificado. Cumplimiento: 90%. Plan de mejora en ejecución.
+                        </div>
+                    </div>
+
+                    <div class="criterio-item">
+                        <span class="criterio-check">✅</span>
+                        <div class="criterio-texto">
+                            <strong>6.2 Revisión por dirección:</strong> Reunión anual realizada en septiembre 2024. Participación de Gerencia General y equipo directivo. Acta con decisiones aprobada.
+                        </div>
+                    </div>
+
+                    <div class="criterio-item">
+                        <span class="criterio-check">✅</span>
+                        <div class="criterio-texto">
+                            <strong>6.3 Investigación incidentes:</strong> 18 accidentes laborales investigados en 2024 con metodología ICAM. Acciones correctivas implementadas y verificadas.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="evidencias-box">
+                    <div class="evidencias-title">Evidencias Disponibles</div>
+                    <div class="evidencia-item">Informe de auditoría interna SG-SST 2024</div>
+                    <div class="evidencia-item">Acta de revisión por la dirección</div>
+                    <div class="evidencia-item">Investigaciones de ATEL con análisis causal</div>
+                    <div class="evidencia-item">Seguimiento a acciones correctivas y preventivas</div>
+                </div>
+            </div>
+
+            <!-- ESTÁNDAR 7: MEJORAMIENTO -->
+            <div class="estandar">
+                <div class="estandar-header">
+                    <div class="estandar-titulo">7️⃣ Mejoramiento (10%)</div>
+                    <div class="estandar-puntaje">
+                        <span class="puntaje-obtenido">7.0</span>
+                        <span class="puntaje-maximo">de 10 puntos</span>
+                    </div>
+                </div>
+
+                <div class="criterios-list">
+                    <div class="criterio-item">
+                        <span class="criterio-check">✅</span>
+                        <div class="criterio-texto">
+                            <strong>7.1 Acciones correctivas:</strong> 28 acciones correctivas generadas de auditorías y revisión gerencial. 85% cerradas efectivamente. Seguimiento en plataforma digital.
+                        </div>
+                    </div>
+
+                    <div class="criterio-item parcial">
+                        <span class="criterio-check">⚠️</span>
+                        <div class="criterio-texto">
+                            <strong>7.2 Plan de mejora:</strong> Plan de mejoramiento 2024-2025 formulado con 15 iniciativas estratégicas. Avance: 60%. Requiere mayor seguimiento y recursos.
+                        </div>
+                    </div>
+
+                    <div class="criterio-item">
+                        <span class="criterio-check">✅</span>
+                        <div class="criterio-texto">
+                            <strong>7.3 Indicadores de gestión:</strong> 12 indicadores definidos y monitoreados mensualmente: IFA, IFA, prevalencia EL, cobertura capacitación, cumplimiento plan de trabajo, etc.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="evidencias-box">
+                    <div class="evidencias-title">Evidencias Disponibles</div>
+                    <div class="evidencia-item">Matriz de acciones correctivas, preventivas y de mejora</div>
+                    <div class="evidencia-item">Plan de mejoramiento 2024-2025</div>
+                    <div class="evidencia-item">Tablero de indicadores SG-SST</div>
+                    <div class="evidencia-item">Informes de seguimiento trimestral</div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p><strong>FEMSA</strong> - Comprometidos con la Excelencia Operacional, la Sustentabilidad y el Bienestar de Nuestra Gente</p>
+            <p style="font-size: 0.85em; margin-top: 15px;">Sistema Integrado de Gestión | ISO 9001:2015 | ISO 14001:2015 | ISO 45001:2018 | Resolución 0312 de 2019</p>
+            <p style="font-size: 0.8em; margin-top: 10px; opacity: 0.9;">Presente en más de 13 países con operaciones de Coca-Cola FEMSA, FEMSA Comercio (OXXO) y Negocios Estratégicos</p>
+        </footer>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            // Ocultar todos los contenidos de tabs
+            var tabContents = document.getElementsByClassName("tab-content");
+            for (var i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove("active");
+            }
+
+            // Remover clase active de todos los tabs
+            var tabs = document.getElementsByClassName("tab");
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove("active");
+            }
+
+            // Mostrar el contenido del tab seleccionado
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+
+            // Scroll suave hacia arriba
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
